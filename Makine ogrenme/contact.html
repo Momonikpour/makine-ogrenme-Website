@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="/news/assets/favicon.ico" />
+    <title>Bize Ulaşın</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #d5f2f7; 
+            color: #333;    
+            margin: 0;
+            padding: 0;
+        }
+
+        nav {
+            background: blueviolet;
+            padding: 10px 0; /* Add some vertical padding */
+            position: fixed; /* Change sticky to fixed */
+            top: 0; /* Fix at the top of the viewport */
+            width: 100%; /* Make it span the full width */
+            z-index: 1000; /* Ensure it appears above all other elements */
+        }
+
+        body {
+            margin-top: 60px; /* Adjust to account for the height of the fixed navbar */
+        }
+
+
+        .main-nav ul {
+            white-space: nowrap;
+            max-width: 100%;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            list-style-type: none;
+          
+        }
+
+        .main-nav li {
+            display: inline-block;
+            font-size: 22px;
+            padding: 10px 80px;
+            
+        }
+
+        .main-nav a {
+            color: black; 
+            text-decoration: none;
+        }
+
+        .main-nav a:hover {
+            color: yellow;
+        }
+
+        @media (max-width: 768px) {
+    .main-nav {
+        height: 70px; /* Increase the height to make the menu larger */
+        }
+    }
+       
+          .main-nav ul.active {
+              display: flex;
+               /* Show menu when active */
+          }
+
+          /* Hamburger menu styles */
+          .hamburger {
+              display: none; /* Hide by default */
+              justify-content: center;
+              align-items: center;
+              position: absolute;
+              top: 50%; /* Vertically center */
+              left: 50%;
+              transform: translate(-50%, -50%);
+              height: 40px;
+              width: 40px;
+              cursor: pointer;
+              z-index: 1001; /* Above the nav bar */
+          }
+
+          .hamburger div {
+              width: 90px;
+              height: 9px; /* Thicker lines */
+              background: white;
+              border-radius: 30px; /* Rounded ends */
+              margin: 8px 1px; /* Spacing between lines */
+              transition: all 0.3s ease;
+          }
+
+          /* Responsive navigation bar styles */
+          @media (max-width: 768px) {
+              .main-nav ul {
+                  display: none; /* Hide the menu by default */
+                  flex-direction: column;
+                  background: blueviolet;
+                  position: absolute;
+                  top: 80px; /* Adjust based on nav height */
+                  left: 50%;
+                  transform: translateX(-50%);
+                  width: 90%;
+                  padding: 10px 0;
+                  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);                
+              }
+
+              .main-nav ul.active {
+                  display: flex; /* Show menu when active */
+              }
+
+              .hamburger {
+                  display: flex;
+                   /* Show hamburger menu */
+              }
+
+              /* Hamburger menu animation */
+              .hamburger.active div:nth-child(1) {
+                  transform: rotate(45deg) translate(5px, 5px);
+              }
+
+              .hamburger.active div:nth-child(2) {
+                  opacity: 0; /* Hide middle line */
+              }
+
+              .hamburger.active div:nth-child(3) {
+                  transform: rotate(-45deg) translate(5px, -5px);
+              }
+          }
+
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #cc0000; 
+        }
+
+        label {
+            font-weight: bold;
+            color: #cc0000; 
+        }
+
+        input, textarea {
+            width: 95%;
+            padding: 10px;
+            margin-top: 10px;
+            margin-bottom: 20px;
+            border: 2px solid #cc0000;
+            border-radius: 4px;
+        }
+
+        button {
+            background-color: #f08989;
+            align-self: center;
+            font-family: Arial, sans-serif;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        button:hover {
+            background-color: #f9e12a;
+        }
+
+        p {
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            nav li {
+                margin: 10px 0;
+            }
+
+            nav a {
+                font-size: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 15px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            button {
+                padding: 10px;
+                font-size: 16px;
+            }
+
+            nav a {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="main-nav">
+        <div class="hamburger" onclick="toggleMenu()">
+            <div></div>
+            <div></div>
+            <div></div>
+            
+        </div>
+        <ul>
+            <li><a href="/roadmap1.html" class="join">Roadmap</a></li>
+            <li><a href="/videos.html" class="join">Videolar</a></li>
+            <li><a href="/news.html" class="join">Son Haberler</a></li>
+            <li><a href="/idk.html" class="join">Hakkımda</a></li>
+            <li><a href="/contact.html" class="join">Bize Ulaşın</a></li>
+            <li><a href="/index.html" class="join">Ana Sayfa</a></li>
+        </ul>
+      </nav>
+    <div class="container">
+        <h1>Bize Ulaşın</h1>
+        <form id="contactForm">
+            <label for="name">Adınız:</label>
+            <input type="text" id="name" name="name" placeholder="Adınızı girin" required>
+
+            <label for="email">E-posta Adresiniz:</label>
+            <input type="email" id="email" name="email" placeholder="E-posta adresinizi girin" required>
+
+            <label for="recommendations">Tavsiyeleriniz:</label>
+            <textarea id="recommendations" name="recommendations" rows="5" placeholder="Düşüncelerinizi paylaşın..." required></textarea>
+            <p>Önerilerinizi en kısa sürede inceleyip size e-posta yoluyla geri dönüş yapacağız. İyi günler dileriz!</p>
+            <button type="submit">Gönder</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById("contactForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+            alert("Düşünceleriniz başarıyla gönderildi. En kısa sürede size e-posta ile geri dönüş yapacağız.");
+        });
+        function toggleMenu() {
+        const menu = document.querySelector('.main-nav ul');
+        const hamburger = document.querySelector('.hamburger');
+        menu.classList.toggle('active');
+        hamburger.classList.toggle('active');
+    }
+    </script>
+</body>
+</html>

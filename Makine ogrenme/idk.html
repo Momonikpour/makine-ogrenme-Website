@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="/news/assets/favicon.ico" />
+    <title>Hakkımda</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        nav {
+            background: blueviolet;
+            padding: 10px 0; /* Add some vertical padding */
+            position: fixed; /* Change sticky to fixed */
+            top: 0; /* Fix at the top of the viewport */
+            width: 100%; /* Make it span the full width */
+            z-index: 1000; /* Ensure it appears above all other elements */
+        }
+
+        body {
+            margin-top: 60px; /* Adjust to account for the height of the fixed navbar */
+        }
+
+
+        .main-nav ul {
+            white-space: nowrap;
+            max-width: 100%;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            list-style-type: none;
+          
+        }
+
+        .main-nav li {
+            display: inline-block;
+            font-size: 22px;
+            padding: 10px 80px;
+            
+        }
+
+        .main-nav a {
+            color: black; 
+            text-decoration: none;
+        }
+
+        .main-nav a:hover {
+            color: yellow;
+        }
+
+        @media (max-width: 768px) {
+    .main-nav {
+        height: 70px; /* Increase the height to make the menu larger */
+        }
+    }
+       
+          .main-nav ul.active {
+              display: flex;
+               /* Show menu when active */
+          }
+
+          /* Hamburger menu styles */
+          .hamburger {
+              display: none; /* Hide by default */
+              justify-content: center;
+              align-items: center;
+              position: absolute;
+              top: 50%; /* Vertically center */
+              left: 50%;
+              transform: translate(-50%, -50%);
+              height: 40px;
+              width: 40px;
+              cursor: pointer;
+              z-index: 1001; /* Above the nav bar */
+          }
+
+          .hamburger div {
+              width: 90px;
+              height: 9px; /* Thicker lines */
+              background: white;
+              border-radius: 30px; /* Rounded ends */
+              margin: 8px 1px; /* Spacing between lines */
+              transition: all 0.3s ease;
+          }
+
+          /* Responsive navigation bar styles */
+          @media (max-width: 768px) {
+              .main-nav ul {
+                  display: none; /* Hide the menu by default */
+                  flex-direction: column;
+                  background: blueviolet;
+                  position: absolute;
+                  top: 80px; /* Adjust based on nav height */
+                  left: 50%;
+                  transform: translateX(-50%);
+                  width: 90%;
+                  padding: 10px 0;
+                  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);                
+              }
+
+              .main-nav ul.active {
+                  display: flex; /* Show menu when active */
+              }
+
+              .hamburger {
+                  display: flex;
+                   /* Show hamburger menu */
+              }
+
+              /* Hamburger menu animation */
+              .hamburger.active div:nth-child(1) {
+                  transform: rotate(45deg) translate(5px, 5px);
+              }
+
+              .hamburger.active div:nth-child(2) {
+                  opacity: 0; /* Hide middle line */
+              }
+
+              .hamburger.active div:nth-child(3) {
+                  transform: rotate(-45deg) translate(5px, -5px);
+              }
+          }
+
+
+        body {
+            background-color: #ffffff;
+            color: #171313;
+        }
+
+        .header {
+            background-color: rgb(194, 128, 255);
+            padding: 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            animation: fadeIn 2s;
+        }
+
+        .profile-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid blueviolet;
+            margin: 20px auto;
+        }
+        .my_link{
+            text-decoration: none;
+            color:  rgb(198, 198, 228);
+        }
+        .my_link:hover{
+            text-decoration: underline;
+        }
+        .info-section {
+            padding: 20px;
+            margin: 20px 0;
+            background-color: #333;
+            border-radius: 10px;
+            animation: slideIn 1s;
+            h3{
+                color: #ffffff;
+            }
+            p{
+                color: #ffffff;
+            }
+            li{
+                color: #ffffff;
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .info-section {
+                margin: 10px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="main-nav">
+        <div class="hamburger" onclick="toggleMenu()">
+            <div></div>
+            <div></div>
+            <div></div>
+            
+        </div>
+        <ul>
+            <li><a href="/roadmap1.html" class="join">Roadmap</a></li>
+            <li><a href="/videos.html" class="join">Videolar</a></li>
+            <li><a href="/news.html" class="join">Son Haberler</a></li>
+            <li><a href="/idk.html" class="join">Hakkımda</a></li>
+            <li><a href="/contact.html" class="join">Bize Ulaşın</a></li>
+            <li><a href="/index.html" class="join">Ana Sayfa</a></li>
+        </ul>
+      </nav>
+    <div class="header">
+        <h1>Hakkımda</h1>
+    </div>
+
+    <div class="text-center">
+        <img src="/images/output-onlineimagetools.png" alt="Fotoğrafım" class="profile-photo">
+        <h2>Mohammad Nikpour</h2>
+    </div>
+
+    <div class="container">
+        <div class="info-section">
+            <h3>Hakkımda</h3>
+            <p>Hitit Üniversitesi'nde 2. sınıf öğrencisiyim. Çorum'da yaşıyorum.</p>
+        </div>
+
+        <div class="info-section">
+            <h3>Python Tecrübeleri</h3>
+            <ul>
+                <li>Veri Analizi ve Görselleştirme (basics)</li>
+                <li>Makine Öğrenmesi Uygulamaları</li>
+                <li>Web Scraping</li>
+            </ul>
+        </div>
+
+        <div class="info-section">
+            <h3>Blockchain Tecrübeleri</h3>
+            <ul>
+                <li>Akıllı Sözleşmelerin Geliştirilmesi (basics)</li>
+                <li>Ethereum ve Solidity ile Çalışma</li>
+                <li>Kripto Para Ticareti</li>
+            </ul>
+        </div>
+
+        <div class="info-section">
+            <h3>İletişim</h3>
+            <p><strong>Adres:</strong> Üçtutlar Mahallesi, Çorum</p>
+            <p><strong>Telefon:</strong> (507) 6906747</p>
+            <p><strong>Email:</strong> mohammadnikpour123@gmail.com</p>
+            <a href="https://www.mohammadnikpour.com" class="my_link"><strong>MY WEBSITE:</strong> www.mohammadnikpour.com</a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>function toggleMenu() {
+        const menu = document.querySelector('.main-nav ul');
+        const hamburger = document.querySelector('.hamburger');
+        menu.classList.toggle('active');
+        hamburger.classList.toggle('active');
+    }</script>
+</body>
+</html>
